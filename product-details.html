@@ -340,7 +340,7 @@
                 <div class="col-lg-2 col-md-3">
                     <div class="product-thumb-slide vs-carousel" data-slide-show="6" data-md-slide-show="3" data-sm-slide-show="3" data-xs-slide-show="3" data-asnavfor=".product-big-img" data-vertical="true" data-md-vertical="true" data-sm-vertical="false">
                         <div>
-                          <div class="thumb"><img src="assets/img/product/product-d-1-1.png" alt="Product Image"></div>
+                          <div class="thumb"><img src="assets/img/product/product-1-21.png" alt="Product Image"></div>
                         </div>
                         <div>
                           <div class="thumb"><img src="assets/img/product/product-d-1-2.png" alt="Product Image"></div>
@@ -358,7 +358,7 @@
                 </div>
                 <div class="col-lg-10 col-md-9">
                     <div class="product-big-img vs-carousel" data-slide-show="1" data-fade="true" data-asnavfor=".product-thumb-slide">
-                        <div class="img"><img src="assets/img/product/product-d-1-1.png" alt="Product Image"></div>
+                        <div class="img"><img src="assets/img/product/product-1-21.png" alt="Product Image"></div>
                         <div class="img"><img src="assets/img/product/product-d-1-2.png" alt="Product Image"></div>
                         <div class="img"><img src="assets/img/product/product-d-1-3.png" alt="Product Image"></div>
                         <div class="img"><img src="assets/img/product/product-d-1-4.png" alt="Product Image"></div>
@@ -393,7 +393,7 @@
                     </div>
                     <p class="product-price">$155.00 <del>$23.85</del></p>
                     <p>Free Shipping On This Item</p>
-                    <a href="cart.html" class="vs-btn"><i class="far fa-shopping-basket"></i>Add to Cart</a>
+                    <a href="https://wa.me/237653260871" id="whatsapp-order" class="vs-btn" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i>commander sur whatsapp</a>
                     <a href="#" class="icon-btn"><i class="far fa-heart"></i></a>
                 </div>
                 <div class="product_meta">
@@ -673,7 +673,7 @@
                         <div class="widget footer-widget">
                             <div class="vs-widget-about">
                                 <div class="footer-logo">
-                                    <a href="index.html"><img src="assets/img/logo-2.png" alt="logo"></a>
+                                    <!-- <a href="index.html"><img src="assets/img/logo-2.png" alt="logo"></a> -->
                                 </div>
                                 <p class="footer-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor in cididunt ut labore et dolo aliqua.</p>
                                 <div class="footer-social">
@@ -725,7 +725,7 @@
             <div class="container">
                 <div class="row justify-content-xl-between justify-content-center align-items-center">
                     <div class="col-auto">
-                        <p class="copyright-text">Copyright <i class="fal fa-copyright"></i> 2024 <a href="index.html">Farmix</a>. All Rights Reserved By <a href="https://themeforest.net/user/vecuro_themes">Vecuro</a></p>
+                        <p class="copyright-text">Copyright <i class="fal fa-copyright"></i> 2026 <a href="index.html">Hannetons & Co</a>. All Rights Reserved</p>
                     </div>
                     <div class="col-auto">
                         <div class="copyright-menu">
@@ -763,10 +763,36 @@
     <script src="assets/js/isotope.pkgd.min.js"></script>
     <!-- Main Js File -->
     <script src="assets/js/main.js"></script>
+    <script>
+        const whatsappOrder = document.getElementById('whatsapp-order');
+        const productQuantity = document.getElementById('quantity');
+
+        function updateWhatsappOrderLink() {
+            const quantity = Math.min(
+                Number(productQuantity.max) || Infinity,
+                Math.max(Number(productQuantity.min) || 1, Math.floor(Number(productQuantity.value) || 1))
+            );
+            productQuantity.value = quantity;
+            const productName = document.querySelector('.product-title').textContent.trim();
+            const sku = document.querySelector('.sku').textContent.trim();
+            const price = document.querySelector('.product-price').childNodes[0].textContent.trim();
+            const productImage = new URL('assets/img/product/product-1-21.png', window.location.href).href;
+            const message = `Bonjour, je souhaite commander : ${productName} (${sku}), quantité : ${quantity}. Prix affiché : ${price}. Image du produit : ${productImage}. Merci.`;
+            const url = new URL('https://wa.me/237653260871');
+
+            url.searchParams.set('text', message);
+            whatsappOrder.href = url.toString();
+        }
+
+        productQuantity.addEventListener('input', updateWhatsappOrderLink);
+        document.querySelectorAll('.quantity-plus, .quantity-minus').forEach((button) => {
+            button.addEventListener('click', updateWhatsappOrderLink);
+        });
+        updateWhatsappOrderLink();
+    </script>
 
 
 </body>
 
 
-<!-- Mirrored from html.vecurosoft.com/farmix/demo/product-details.html by HTTrack Website Copier/3.x [XR&CO'2014], Sun, 29 Nov 2026 22:35:51 GMT -->
 </html>
